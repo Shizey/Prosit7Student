@@ -1,0 +1,16 @@
+services:
+  manufacturing-server:
+    build:
+      context: ./ManufacturingServer
+      dockerfile: Dockerfile
+    container_name: manufacturing-server
+    ports:
+      - "5000:5000"
+    environment:
+      - TCP_PORT=5000
+      - DATA_PATH=/app/data/progress.txt
+      - TOTAL_ITEMS=1000
+      - INTERVAL_MS=2000
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
